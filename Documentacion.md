@@ -31,7 +31,7 @@
 
 <img width="962" height="458" alt="image" src="https://github.com/user-attachments/assets/7ab53029-b4ee-48fd-9dcc-6cf907d50cfb" />
 
-## Backend — API REST
+## 2.1 Backend — API REST
 
 El backend constituye el núcleo funcional de la aplicación. Su diseño apunta a la escalabilidad, eficiencia y mantenimiento claro del sistema.
 
@@ -45,7 +45,7 @@ El backend constituye el núcleo funcional de la aplicación. Su diseño apunta 
 
 La API REST actúa como intermediario entre el frontend y la lógica de negocio, facilitando una comunicación estandarizada y sin estado.
 
-## Frontend — Interfaz de Usuario
+## 2.2 Frontend — Interfaz de Usuario
 
 El frontend representa la capa visual de la aplicación e interactúa directamente con el usuario.
 
@@ -56,7 +56,7 @@ El frontend representa la capa visual de la aplicación e interactúa directamen
 
 La comunicación con el backend se realiza mediante llamadas HTTP a la API REST, enviando y recibiendo datos en formato JSON.
 
-## Tecnologías por módulo
+## 2.3 Tecnologías por módulo
 
 ### Frontend
 
