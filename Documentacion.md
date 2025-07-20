@@ -2,9 +2,7 @@
 
 **Descripción:** Aplicación web diseñada para ayudar a los usuarios a gestionar sus finanzas personales de forma sencilla. Permite registrar ingresos y egresos, visualizar el balance general, aplicar filtros por categorías y fechas, y mantener un control ordenado de los movimientos económicos.
 
-
-### 🎨 Diseño en Figma
-
+🎨 Diseño en Figma
 [https://www.figma.com/design/DOjk6VkEfS2mveUWELQOHA/gestor-gastos-mpv?node-id=0-1&t=hWrQqViHlnz5u9Ds-1](https://www.figma.com/design/DOjk6VkEfS2mveUWELQOHA/gestor-gastos-mpv?node-id=0-1&t=hWrQqViHlnz5u9Ds-1)
 
 ---
