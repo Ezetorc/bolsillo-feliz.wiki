@@ -74,7 +74,7 @@ La comunicación con el backend se realiza mediante llamadas HTTP a la API REST,
 
 # 3. **Diagramas UML**
 
-## 🎯 Diagrama de Caso de Uso
+## 3.1 🎯 Diagrama de Caso de Uso
 
 ### General
 
@@ -97,7 +97,7 @@ La comunicación con el backend se realiza mediante llamadas HTTP a la API REST,
 <img width="327" height="571" alt="image(4)" src="https://github.com/user-attachments/assets/83cc6dab-b006-46ba-a3bc-33443b601fc1" />
 
 
-## 🔁 Diagramas de Secuencia
+## 3.2 🔁 Diagramas de Secuencia
 
 ### Login
 
@@ -115,7 +115,7 @@ La comunicación con el backend se realiza mediante llamadas HTTP a la API REST,
 
 # 4. **Frontend**
 
-## Estructura de Carpetas
+## 4.1 Estructura de Carpetas
 
 Este proyecto utiliza una estructura modular basada en buenas prácticas modernas de desarrollo con React + TypeScript. A continuación se detalla el propósito de cada carpeta.
 
@@ -304,7 +304,7 @@ export default defineConfig({
 
 # 5. **Backend**
 
-## Estructura de Carpetas
+## 5.1 Estructura de Carpetas
 
 Este backend sigue una arquitectura modular basada en **responsabilidad por capa**, usando Express, TypeScript y Prisma. A continuación se detalla el propósito de cada carpeta y archivo clave.
 
@@ -430,9 +430,7 @@ Punto de entrada de la aplicación backend:
 - Escribir tests unitarios por capa (services, controllers).
 
 <aside>
-💡
-
-Falta agregar
+💡 Falta agregar
 
 - Endpoints disponibles en la API REST
 - Controladores y servicios clave
@@ -444,9 +442,7 @@ Falta agregar
 # 6. **Base de Datos**
 
 <aside>
-💡
-
-Falta agregar
+💡 Falta agregar
 
 - Diagrama entidad-relación (ER), si está disponible
 - Tablas principales y descripción de sus campos
@@ -455,7 +451,7 @@ Falta agregar
 
 # 7. **Guía de Instalación y Despliegue**
 
-## Cómo iniciar el proyecto Frontend
+## 7.1 Cómo iniciar el proyecto Frontend
 
 Para comenzar a trabajar con este proyecto, seguí estos pasos:
 
@@ -490,9 +486,7 @@ http://localhost:5173
 ```
 
 <aside>
-💡
-
-Falta agregar
+💡 Falta agregar
 
 - Como iniciar proyecto en el backend
 - Requisitos previos (Node.js, MySQL, etc.)
@@ -501,7 +495,7 @@ Falta agregar
 - Instrucciones para despliegue (Vercel, Railway, etc.)
 </aside>
 
-## Buenas Prácticas para Subir Commits
+## 7.2 Buenas Prácticas para Subir Commits
 
 Para mantener un historial claro, ordenado y colaborativo en el repositorio, es importante seguir ciertas buenas prácticas al realizar commits. A continuación, se presentan algunas recomendaciones clave:
 
@@ -560,9 +554,7 @@ Para mantener un historial claro, ordenado y colaborativo en el repositorio, es 
 # 8. **Pruebas**
 
 <aside>
-💡
-
-Falta agregar
+💡 Falta agregar
 
 - Tipos de pruebas implementadas (unitarias, integración)
 - Cómo ejecutarlas
