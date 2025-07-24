@@ -1,5 +1,3 @@
-# **Documentación Frontend**
-
 ## 1. Estructura de Carpetas
 
 Este proyecto utiliza una estructura modular basada en buenas prácticas modernas de desarrollo con React + TypeScript. A continuación se detalla el propósito de cada carpeta.
