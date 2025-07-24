@@ -548,12 +548,104 @@ Para mantener un historial claro, ordenado y colaborativo en el repositorio, es 
     
 
 
-# 8. **Pruebas**
+# 8. Test en React con Vitest + Testing Library
 
-<aside>
-💡 Falta agregar
+Esta guía explica cómo escribir tests para componentes React usando **Vitest** y **Testing Library**.
 
-- Tipos de pruebas implementadas (unitarias, integración)
-- Cómo ejecutarlas
-- Herramientas utilizadas y cobertura
-</aside>
+## ✍️ Escribir un test para un componente React
+
+Supongamos que tenés el siguiente componente:
+
+### 📄 `src/components/Button/Button.tsx`
+
+```tsx
+interface Props {
+  label: string;
+  onClick?: () => void;
+}
+
+export default function Button({ label, onClick }: Props) {
+  return <button onClick={onClick}>{label}</button>;
+}
+```
+
+### 🧪 Test básico del botón
+
+📄 `src/components/Button/Button.test.tsx`
+
+```tsx 
+import { render, screen, fireEvent } from '@testing-library/react';
+import Button from './Button';
+
+describe('Button', () => {
+  test('muestra el texto del label', () => {
+    render(<Button label="Enviar" />);
+    expect(screen.getByText('Enviar')).toBeInTheDocument();
+  });
+
+  test('llama a la función onClick cuando se hace clic', () => {
+    const handleClick = vi.fn();
+    render(<Button label="Click" onClick={handleClick} />);
+    const button = screen.getByText('Click');
+    fireEvent.click(button);
+    expect(handleClick).toHaveBeenCalledTimes(1);
+  });
+});
+
+```
+
+### ✏️ Otros ejemplos útiles
+**Testear inputs**
+```tsx
+test('actualiza el valor del input', () => {
+  render(<input placeholder="Nombre" />);
+  const input = screen.getByPlaceholderText('Nombre');
+  fireEvent.change(input, { target: { value: 'Juan' } });
+  expect(input).toHaveValue('Juan');
+});
+```
+
+**Testear renderizado condicional**
+```tsx
+test('muestra un mensaje si está logueado', () => {
+  render(<Bienvenida isLoggedIn={true} />);
+  expect(screen.getByText('¡Hola de nuevo!')).toBeInTheDocument();
+});
+
+```
+
+## 🧠 Explicación de un test típico
+
+- `render(...)`: Renderiza el componente en un DOM virtual.
+- `screen.getByText(...)`: Busca el componente por el texto visible.
+- `expect(...).toBeInTheDocument()`: Verifica que esté en el DOM.
+- `vi.fn()`: Crea una función espía para saber si se llamó.
+- `fireEvent.click(...)`: Simula un clic del usuario.
+- `toHaveBeenCalledTimes(1)`: Verifica que la función se haya llamado una vez.
+
+
+## ✅ Buenas prácticas
+
+- Usá `describe()` para agrupar tests por componente o comportamiento.
+- Usá selectores como `getByText`, `getByRole`, `getByLabelText`, etc., como lo haría un usuario real.
+- Evitá testear implementación interna (como estados), enfocándote en comportamiento visible.
+- No hace falta testear componentes puramente visuales sin lógica.
+- Mantené un archivo `.test.tsx` junto a cada componente.
+
+
+## 📁 Estructura sugerida
+
+```css
+src/
+  components/
+    Button/
+      Button.tsx
+      Button.test.tsx
+    Form/
+      Form.tsx
+      Form.test.tsx
+  test/
+    setup.ts
+vitest.config.ts
+
+```
