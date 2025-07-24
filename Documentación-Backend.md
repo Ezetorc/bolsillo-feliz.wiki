@@ -123,25 +123,25 @@ Archivo que configura e inicia la **aplicación Express**:
 - Modelado de datos y repositorios (ORM Prisma)
 </aside>
 
-# 2. **Base de Datos**
+# 💾 2. **Base de Datos**
 
-## 2.1 **Funcionamiento**
+## ⚙️ 2.1 **Funcionamiento**
 
 La base de datos es **MySQL**, y por consiguiente es relacional.
 Se usa **Prisma** para iniciarla y para definir sus tablas mediante el archivo _/prisma/schema.prisma_
 
-## 2.2 **Tablas**
+## 📋 2.2 **Tablas**
 
 Hasta la última actualización de esta documentación (24/07/25), existen 3 tablas principales:
 
-### 1. **users**
+### 👤 1. **users**
 * id       Int    @id @default(autoincrement())
 * name     String
 * password String
 * email    String @unique
 * image    String
 
-### 2. **incomes**
+### 📈 2. **incomes**
 * id             Int      @id @default(autoincrement())
 * amount         Int
 * date           DateTime
@@ -149,7 +149,7 @@ Hasta la última actualización de esta documentación (24/07/25), existen 3 tab
 * payment_method String
 * description    String
 
-### 3. **expenses**
+### 📉 3. **expenses**
 * id             Int      @id @default(autoincrement())
 * amount         Int
 * date           DateTime
@@ -157,9 +157,9 @@ Hasta la última actualización de esta documentación (24/07/25), existen 3 tab
 * payment_method String  
 * description    String
 
-# 3. **Guía de Instalación y Despliegue**
+# 🛠️ 3. **Guía de Instalación**
 
-## 3.1 **Configuración previa**
+## ⚙️ 3.1 **Configuración previa**
 
 1. Vas a necesitar tener instalado MySQL e iniciar su servicio para hacer funcionar la base de datos local.
 2. Vas a necesitar inicializar variables de entorno en un archivo .env en la raíz del backend.
@@ -168,7 +168,7 @@ Las variables de entorno son:
 - **JWT_SECRET > (requerida)** Indica la clave secreta que se va a usar en los tokens de autorización. Se recomienda generar uno con librerias como crypto o en una página web.
 - **DATABASE_URL > (requerida)** Indica la URL que va a usar Prisma para conectarse a la base de datos. La plantilla es la siguiente: mysql://usuario:contraseña@host:puerto/base_de_datos
 
-## 3.2 **Inicialización**
+## 💻 3.2 **Inicialización**
 
 1. **Clonar el repositorio con ssh**
 
