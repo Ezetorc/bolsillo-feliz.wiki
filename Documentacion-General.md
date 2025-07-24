@@ -23,12 +23,36 @@
 
 ---
 
-# 2. **Arquitectura General**
+# 2. **Ramas**
+
+## 2.1 Rama "main"
+
+Esta es la rama que representa al producto final. A esta solo se le hacen cambios completos que representen una funcionalidad entera para el proyecto.
+
+## 2.2 Rama "develop"
+
+Esta es la rama que representa el desarrollo. A esta se le hacen cambios específicos provenientes de ramas de trabajo.
+
+## 2.3 Rama de trabajo
+
+Estas ramas representan pequeñas funcionalidades que luego se agregan a la rama "develop". Por ejemplo, añadir un endpoint de login en el backend debería hacerse en una rama de trabajo que podría llamarse "backend/login-endpoint". Estas ramas se eliminan luego de que su contenido se mergee al de la rama "develop".
+
+## 2.4 Flujo de ramas
+
+A la hora de hacer cambios, empezamos con una rama de trabajo. Al terminar la rama de trabajo, se hace una Pull Request para subir el contenido de la rama de trabajo a la rama "develop". Cuando la rama "develop" tiene una funcionalidad completa, como por ejemplo la autenticación de usuario, se hace una Pull Request para subir su contenido dentro de la rama "main".
+
+Por ejemplo, se crean ramas de trabajo que añaden endpoints de login y registro del Backend.
+Después, cada rama a su debido tiempo se va integrando a la rama "develop".
+Y por último, cuando la rama "develop" contiene en este caso la funcionalidad de autenticación de usuario, se sube a la rama "main".
+
+---
+
+# 3. **Arquitectura General**
 
 
 <img width="962" height="458" alt="image" src="https://github.com/user-attachments/assets/7ab53029-b4ee-48fd-9dcc-6cf907d50cfb" />
 
-## 2.1 Backend — API REST
+## 3.1 Backend — API REST
 
 El backend constituye el núcleo funcional de la aplicación. Su diseño apunta a la escalabilidad, eficiencia y mantenimiento claro del sistema.
 
@@ -42,7 +66,7 @@ El backend constituye el núcleo funcional de la aplicación. Su diseño apunta 
 
 La API REST actúa como intermediario entre el frontend y la lógica de negocio, facilitando una comunicación estandarizada y sin estado.
 
-## 2.2 Frontend — Interfaz de Usuario
+## 3.2 Frontend — Interfaz de Usuario
 
 El frontend representa la capa visual de la aplicación e interactúa directamente con el usuario.
 
@@ -55,9 +79,9 @@ La comunicación con el backend se realiza mediante llamadas HTTP a la API REST,
 
 ---
 
-# 3. **Diagramas UML**
+# 4. **Diagramas UML**
 
-## 3.1 🎯 Diagrama de Caso de Uso
+## 4.1 🎯 Diagrama de Caso de Uso
 
 ### General
 
@@ -80,7 +104,7 @@ La comunicación con el backend se realiza mediante llamadas HTTP a la API REST,
 <img width="327" height="571" alt="image(4)" src="https://github.com/user-attachments/assets/83cc6dab-b006-46ba-a3bc-33443b601fc1" />
 
 
-## 3.2 🔁 Diagramas de Secuencia
+## 4.2 🔁 Diagramas de Secuencia
 
 ### Login
 
@@ -94,11 +118,11 @@ La comunicación con el backend se realiza mediante llamadas HTTP a la API REST,
 
 <img width="1010" height="544" alt="image(7)" src="https://github.com/user-attachments/assets/e350c14e-9d1a-4189-8783-1d8a2d500d05" />
 
-## 4. Buenas Prácticas para Subir Commits
+## 5. Buenas Prácticas para Subir Commits
 
 Para mantener un historial claro, ordenado y colaborativo en el repositorio, es importante seguir ciertas buenas prácticas al realizar commits. A continuación, se presentan algunas recomendaciones clave:
 
-### 4.1. Mensajes claros y descriptivos
+### 5.1. Mensajes claros y descriptivos
 
 - El mensaje del commit debe explicar **qué** se hizo y, si es necesario, **por qué**.
 - Usa el modo imperativo en el mensaje. Por ejemplo:
@@ -110,13 +134,13 @@ Para mantener un historial claro, ordenado y colaborativo en el repositorio, es 
 - Mantén el mensaje principal en una línea de no más de 50 caracteres.
 - Si necesitás agregar más detalle, añadí un párrafo adicional separado por una línea en blanco.
 
-### 4.2. Commits pequeños y atómicos
+### 5.2. Commits pequeños y atómicos
 
 - Realizá commits que agrupen cambios relacionados y específicos.
 - Evitá commits muy grandes que incluyan múltiples funcionalidades o arreglos.
 - Esto facilita la revisión y el revertido de cambios si es necesario.
 
-### 4.3. Usar prefijos o convenciones (opcional)
+### 5.3. Usar prefijos o convenciones (opcional)
 
 - Podés utilizar prefijos para identificar el tipo de cambio:
     - `feat:` para nuevas funcionalidades
@@ -128,21 +152,21 @@ Para mantener un historial claro, ordenado y colaborativo en el repositorio, es 
     - `chore:` para tareas de mantenimiento
 - Ejemplo: `fix: corregir validación de email`
 
-### 4.4. Probar antes de commitear
+### 5.4. Probar antes de commitear
 
 - Asegurate de que los cambios no rompan la aplicación.
 - Ejecutá pruebas unitarias o funcionales si están configuradas.
 
-### 4.5. No subir archivos innecesarios
+### 5.5. No subir archivos innecesarios
 
 - Revisá que no estés incluyendo archivos temporales, logs, binarios o configuraciones locales.
 - Usá un archivo `.gitignore` para excluir estos archivos del repositorio.
 
-### 4.6. Sincronizar antes de subir
+### 5.6. Sincronizar antes de subir
 
 - Antes de hacer `git push`, actualizá tu rama con la última versión remota (`git pull`) para evitar conflictos.
 
-### 4.7. Relacionar commits con issues o tareas (si aplica)
+### 5.7. Relacionar commits con issues o tareas (si aplica)
 
 - Si usás un sistema de issues o tareas (como GitHub Issues), referenciá el número en el mensaje para facilitar el seguimiento.
     
