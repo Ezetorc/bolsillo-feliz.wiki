@@ -3,7 +3,7 @@
 Este backend sigue una arquitectura modular basada en **responsabilidad por capa**, usando Express, TypeScript y Prisma. A continuación se detalla el propósito de cada carpeta y archivo clave.
 
 
-### 📂 /src/controllers/
+## 📂 /src/controllers/
 
 Contiene los **controladores**, responsables de recibir y responder a las peticiones HTTP.
 
@@ -16,7 +16,7 @@ Contiene los **controladores**, responsables de recibir y responder a las petici
 - `user.controller.ts` – Maneja el login, registro, perfil, etc.
 
 
-### 📂 /src/services/
+## 📂 /src/services/
 
 Contiene la **lógica de negocio** de la aplicación.
 
@@ -28,7 +28,7 @@ Contiene la **lógica de negocio** de la aplicación.
 - `user.service.ts` – Crea usuario, valida contraseña, etc.
 
 
-### 📂 /src/repositories/
+## 📂 /src/repositories/
 
 Responsables del **acceso a datos** usando Prisma.
 
@@ -42,7 +42,7 @@ Responsables del **acceso a datos** usando Prisma.
 > Se recomienda usar Prisma Client con funciones tipadas y desacopladas.
 > 
 
-### 📂 /src/routers/
+## 📂 /src/routers/
 
 Define las **rutas de Express** y las enlaza con los controladores.
 
@@ -54,7 +54,7 @@ Define las **rutas de Express** y las enlaza con los controladores.
 - `user.router.ts` 
 
 
-### 📂 /src/models/
+## 📂 /src/models/
 
 Contiene **interfaces TypeScript** y **DTOs** usados en la app.
 
@@ -66,7 +66,7 @@ Contiene **interfaces TypeScript** y **DTOs** usados en la app.
 - `user.model.ts` – `LoginDTO`, `UserResponse`, etc.
 
 
-### 📂 /src/middlewares/
+## 📂 /src/middlewares/
 
 Contiene middlewares para Express:
 
@@ -78,7 +78,7 @@ Contiene middlewares para Express:
 
 - `error.middleware.ts`, `auth.middleware.ts`
 
-### 📂 /prisma/
+## 📂 /prisma/
 
 Contiene todo lo relacionado a Prisma:
 
@@ -88,7 +88,7 @@ Contiene todo lo relacionado a Prisma:
 > Prisma recomienda inicializar el cliente una vez y compartirlo.
 > 
 
-### 📂 /src/utilities/
+## 📂 /src/utilities/
 
 Funciones auxiliares reutilizables en distintos puntos de la app.
 
@@ -97,7 +97,7 @@ Funciones auxiliares reutilizables en distintos puntos de la app.
 - `hash.ts`: helpers para bcrypt.
 
 
-### 📄 app.ts
+## 📄 app.ts
 
 Archivo que configura e inicia la **aplicación Express**:
 
@@ -105,7 +105,7 @@ Archivo que configura e inicia la **aplicación Express**:
 - Registro de rutas
 - Manejo de errores
 
-### ✅ Buenas prácticas
+## ✅ Buenas prácticas
 
 - Separar claramente controladores, lógica de negocio y acceso a datos.
 - Usar DTOs y tipos explícitos en `/models/` para mantener el tipado fuerte.
