@@ -146,8 +146,8 @@ Hasta la última actualización de esta documentación (24/07/25), existen 3 tab
 * amount         Int
 * date           DateTime
 * category       String
-* payment_method String
 * description    String
+* user_id        Int
 
 ### 📉 3. **expenses**
 * id             Int      @id @default(autoincrement())
@@ -156,6 +156,7 @@ Hasta la última actualización de esta documentación (24/07/25), existen 3 tab
 * category       String
 * payment_method String  
 * description    String
+* user_id        Int
 
 # 🛠️ 3. **Guía de Instalación**
 
@@ -203,7 +204,7 @@ npx prisma db push
 6. Generá los datos de prueba de la base de datos
 
 ```bash
-npm run seed
+npx prisma db seed
 ```
 
 7. Iniciar el servidor de desarrollo
