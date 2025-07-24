@@ -1,4 +1,4 @@
-## 1. Estructura de Carpetas
+## 📂 1. Estructura de Carpetas
 
 Este backend sigue una arquitectura modular basada en **responsabilidad por capa**, usando Express, TypeScript y Prisma. A continuación se detalla el propósito de cada carpeta y archivo clave.
 
