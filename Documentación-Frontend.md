@@ -168,7 +168,7 @@ Se configuró baseUrl y paths para que TypeScript reconozca el alias:
 }
 ```
 
-1. vite.config.ts
+2. vite.config.ts
 
 Se agregó el alias en la configuración de Vite:
 
@@ -183,8 +183,42 @@ export default defineConfig({
 });
 ```
 
+# 2. **Guía de Instalación y Despliegue**
 
-# 2. Test en React con Vitest + Testing Library
+Para comenzar a trabajar con este proyecto, seguí estos pasos:
+
+1. **Clonar el repositorio con ssh**
+
+```bash
+git clone git@github.com:Ezetorc/gestor-gastos.git
+```
+
+1. Entrar en la carpeta del frontend
+
+```bash
+cd ./frontend
+```
+
+1. Instalar las dependencias
+
+```bash
+npm install
+```
+
+1. Iniiar el servidor de desarrollo
+
+```bash
+npm run dev
+```
+
+Una vez iniciado el servidor, podés abrir la aplicación en tu navegador en:
+
+```bash
+http://localhost:5173
+```
+
+
+# 3. Test en React con Vitest + Testing Library
 
 Esta guía explica cómo escribir tests para componentes React usando **Vitest** y **Testing Library**.
 
