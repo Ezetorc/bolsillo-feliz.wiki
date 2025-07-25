@@ -405,12 +405,12 @@ import { SvgPelota } from "@/assets/icons/SvgPelota";
 
 ### 🔁 Opción 2: Usar un ícono dinámico con su nombre
 
-Esto es útil si querés elegir el ícono por nombre (por ejemplo, desde una prop o config).
+Esto es útil si querés elegir el ícono por nombre 
 
 ```tsx
-import { icons, IconName } from "@/constants/icons";
+import { Icon } from "@/components/Icon";
 
-<IconRenderer name="pelota" size={28} color="blue" />
+<Icon name="pelota" size={28} color="blue" />
 ```
 
 ---
