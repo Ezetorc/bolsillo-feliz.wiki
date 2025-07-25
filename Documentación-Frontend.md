@@ -410,18 +410,6 @@ Esto es útil si querés elegir el ícono por nombre (por ejemplo, desde una pro
 ```tsx
 import { icons, IconName } from "@/constants/icons";
 
-interface IconRendererProps {
-  name: IconName;
-  size?: number;
-  color?: string;
-}
-
-const IconRenderer = ({ name, size, color }: IconRendererProps) => {
-  const IconComponent = icons[name];
-  return <IconComponent size={size} color={color} />;
-};
-
-// Uso:
 <IconRenderer name="pelota" size={28} color="blue" />
 ```
 
