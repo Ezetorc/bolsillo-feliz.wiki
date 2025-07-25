@@ -317,5 +317,118 @@ src/
   test/
     setup.ts
 vitest.config.ts
-
 ```
+
+
+# 4. Agregar Íconos SVG al Proyecto
+
+## 🗂 Estructura general
+
+Todos los íconos personalizados en formato SVG deben:
+
+1. Estar ubicados dentro de `src/assets/icons/`.
+2. Exportarse como componentes React con el nombre `SvgNombre.tsx`.
+3. Ser registrados en el archivo `src/constants/icons.ts` para usarse dinámicamente en el proyecto.
+
+---
+
+## ✅ 1. Crear el componente SVG
+
+### 📍 Ubicación
+`src/assets/icons/SvgPelota.tsx` (por ejemplo)
+
+### 📦 Estructura básica del archivo
+
+```tsx
+// src/assets/icons/SvgPelota.tsx
+import { PropsIcon } from "@/constants/icons";
+
+export const SvgPelota = ({ size = 24, color = "currentColor" }: PropsIcon) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)"
+  >
+    <circle cx="12" cy="12" r="10" stroke={color} strokeWidth="2" />
+    <path d="M12 2 L12 22" stroke={color} strokeWidth="2" />
+    <path d="M2 12 L22 12" stroke={color} strokeWidth="2" />
+  </svg>
+);
+```
+> ⚠️ Todos los componentes deben aceptar las props `size` y `color`, tipadas con `PropsIcon`.
+
+---
+
+## ✅ 2. Registrar el ícono en icons.ts
+### 📍 Ubicación
+
+`src/constants/icons.ts`
+
+### 🧩 Agregar el import y mapear el ícono
+
+```ts
+import { SvgPelota } from "@/assets/icons/SvgPelota";
+
+// Otros imports existentes...
+import { SvgLogin } from "@/assets/icons/SvgLogin";
+import { SvgRegister } from "@/assets/icons/SvgRegister";
+import { SvgVisibility } from "@/assets/icons/SvgVisibility";
+import { SvgVisibilityOff } from "@/assets/icons/SvgVisibilityOff";
+
+export const icons = {
+  login: SvgLogin,
+  register: SvgRegister,
+  visibility: SvgVisibility,
+  visibilityOff: SvgVisibilityOff,
+  pelota: SvgPelota, // ← Agregado acá
+} as const;
+
+export type IconName = keyof typeof icons;
+
+export interface PropsIcon {
+  size?: number;
+  color?: string;
+}
+```
+
+---
+
+## ✅ 3. Usar el ícono desde otro componente
+### ⛏ Opción 1: Usar directamente el componente
+```tsx
+import { SvgPelota } from "@/assets/icons/SvgPelota";
+
+<SvgPelota size={32} color="#ff5733" />
+```
+
+### 🔁 Opción 2: Usar un ícono dinámico con su nombre
+
+Esto es útil si querés elegir el ícono por nombre (por ejemplo, desde una prop o config).
+
+```tsx
+import { icons, IconName } from "@/constants/icons";
+
+interface IconRendererProps {
+  name: IconName;
+  size?: number;
+  color?: string;
+}
+
+const IconRenderer = ({ name, size, color }: IconRendererProps) => {
+  const IconComponent = icons[name];
+  return <IconComponent size={size} color={color} />;
+};
+
+// Uso:
+<IconRenderer name="pelota" size={28} color="blue" />
+```
+
+---
+
+## 📌 Notas
+
+- `size` representa el ancho y alto del SVG. Por defecto es 24.
+- `color` puede ser un color en HEX, nombre CSS, o "currentColor" para heredar el color del texto padre.
+- Recordá mantener el nombre del archivo y del componente en formato `SvgNombre`.
