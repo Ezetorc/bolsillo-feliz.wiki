@@ -219,6 +219,33 @@ Una vez iniciado el servidor, podés abrir la aplicación en tu navegador en:
 http://localhost:3000
 ```
 
+# 🛠️ 4. **Respuestas del Backend**
+
+## 💻 4.1 **Estructura**
+El backend debe siempre proporcionar las respuestas al usuario con la siguiente estructura:
+
+Si salió todo correcto:
+```typescript
+{
+    "value": ...
+}
+```
+
+Si algo salió mal:
+```typescript
+{
+    "error": ...
+}
+```
+
+## 💻 4.2 **Uso**
+
+Para facilitar esto, se proporciona dos funciones: _failure_ y _success_, ubicados en la carpeta _utilities_.
+
+Estos simplemente reciben un error o un valor correspondientemente y devuelven el objeto que debería ser la respuesta para el usuario.
+De todas formas y siempre que sea posible, debería usarse el sistema de errores personalizados en lugar de _failure_.
+En cuanto a _success_, si debería usarse seguido, especialmente en los controladores al devolver una respuesta que salió correctamente.
+
 <aside>
 💡 Falta agregar
 
